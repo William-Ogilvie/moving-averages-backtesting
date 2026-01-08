@@ -29,7 +29,7 @@ python compute_ma.py
 ## SQLite CLI
 
 ```bash
-sqlite3 data/test.db
+sqlite3 data/prices.db
 ```
 
 ## .env file for keys
@@ -39,6 +39,8 @@ You will need to create a .env file contaning your Alpha Vantage API key, store 
 ```env
 ALPHAVANTAGEAPIKEY=[your key]
 ```
+
+The project is built assuming you have access to the premium api and so can set ouptutsize=full in the query. Otherwise you will have to use outputsize=compact which will only go back 100 days and make the golden cross strategy ineffective as you need a 200 day moving average.
 
 ### Expo of strategy
 https://www.investopedia.com/ask/answers/121114/what-difference-between-golden-cross-and-death-cross-pattern.asp

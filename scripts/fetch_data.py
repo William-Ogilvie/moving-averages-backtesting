@@ -14,6 +14,7 @@ import requests
 import pandas as pd
 from dotenv import load_dotenv
 import os
+import time
 from ma_backtesting import load_config
 
 # --- Config, API keys and constants ---
@@ -41,8 +42,8 @@ def query_stock(ticker: str) -> dict:
         dict: returned dictionary of data + meta data
     """    
     
-    # Full 20+ years of daily OHLCV data
-    url = f"https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol={ticker}&outputsize=full&apikey={api_key}"
+    # Lass 100 days of daily OHLCV data
+    url = f"https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol={ticker}&outputsize=compact&apikey={api_key}"
     r = requests.get(url)
 
     # Check API call return
@@ -59,6 +60,8 @@ for ticker in stocks:
 
     # Print keys
     print(data.keys())
+
+    print(data)
     
 
     # Extract keys
@@ -109,6 +112,9 @@ for ticker in stocks:
 
     # Export data to csv
     ts_df.to_csv(DATA_DIR / f"{ticker}_OHLCV.csv")
+    
+    # Sleep to respect API rate limits
+    time.sleep(12)
 
 
 
