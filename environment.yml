@@ -1,0 +1,12 @@
+name: base
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11.13
+  - requests
+  - pandas
+  - python-dotenv
+  - pyyaml
+  - SQLAlchemy
+  - sqlite
+  - pip
